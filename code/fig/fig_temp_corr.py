@@ -35,6 +35,7 @@ for idx, item in enumerate([2, 10, 50, 90, 98]):
     hs = data['hidden_states_512']
     avg_hs = np.mean(hs, axis=0)
     avg_hs = avg_hs[warmup:, :]
+    avg_hs = avg_hs[:, avg_hs.mean(axis=0) > 0.1]  # active units only
     
     ax = fig.add_subplot(gs[idx, 0])
     
@@ -46,6 +47,7 @@ for idx, item in enumerate([2, 10, 50, 90, 98]):
         # ax.set_xlabel("")
     else:
         ax.set_xlabel("Time (s)", fontsize=12)
+        ax.set_xlim(-0.45, 9.35)
     plt.legend()
 
 fig.delaxes(fig.get_axes()[0])

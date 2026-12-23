@@ -1,11 +1,11 @@
 import matplotlib.pyplot as plt
 
 rows = [
-    {'name': 'Trial 1', 'edge': 4},
+    {'name': 'Trial 1', 'edge': 2},
     {'name': 'Trial 2', 'edge': 10},
     {'name': 'Trial 3', 'edge': 50},
     {'name': 'Trial 4', 'edge': 90},
-    {'name': 'Trial 5', 'edge': 96},
+    {'name': 'Trial 5', 'edge': 98},
 ]
 
 # each trial has one colours

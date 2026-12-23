@@ -22,7 +22,7 @@ time_cell_global_idx = select_idx[is_time_cell]
 # Sort the norm_hs with maximum firing time
 max_time_pts = np.argmax(norm_hs, axis=0)
 
-threshold = 0.7
+threshold = 0.5
 delta = 0.1
 
 # For regions left to the max time pts, find the index where the firing rate is closest to 0.7 and between 0.65 and 0.75

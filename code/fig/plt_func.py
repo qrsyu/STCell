@@ -55,18 +55,18 @@ def plt_corr_mask(hs, fig, ax, corr_inteval=[0, 100], corr_color=['skyblue', 'sa
 
     max_times = np.argmax(hs, axis=0)
     max_times = max_times / 10  # Convert to seconds
-    # Get the temporal firing width of each neuron, the threshold is 0.1 of the maximum firing rate
+
     firing_widths = np.zeros(hs.shape[1])
     for i in range(hs.shape[1]):
-        firing_widths[i] = np.sum(hs[:, i] > 1E-1)
-        # firing_widths[i] = np.sum(norm_hs[:, i] > 0.5 * np.max(norm_hs[:, i]))
-    
+        firing_widths[i] = np.sum(hs[:, i] > 0.5 * np.max(hs[:, i]))
+    firing_widths = firing_widths / 10
+    m = (max_times >= corr_inteval[0]) & (max_times < corr_inteval[1])
+
     colors = [corr_color[0] if t < corr_inteval[0] or t > corr_inteval[1] else corr_color[1] for t in max_times]
 
     plt.scatter(max_times, firing_widths, c=colors, s=5)
     
-    
-    popt, pcov = curve_fit(fit_func, max_times, firing_widths)
+    popt, pcov = curve_fit(fit_func, max_times[m], firing_widths[m])
     print(f'Fitted gradient: {popt[0]:.4f}')
 
     rval = np.corrcoef(max_times[(max_times >= corr_inteval[0]) & (max_times < corr_inteval[1])], 
@@ -78,7 +78,7 @@ def plt_corr_mask(hs, fig, ax, corr_inteval=[0, 100], corr_color=['skyblue', 'sa
             color='black',
             line_kws={"linewidth":1, "linestyle":"-"},
             ci=95,
-            label=f'r = {rval:.2f}, slope = {popt[0]:.2f}')
+            label=f'r = {round(rval,2)+0:.2f}, slope = {round(popt[0],2)+0:.2f}')
 
     # plt.xlabel('Maximum firing time (s)')
     plt.ylabel("Firing width (s)")
