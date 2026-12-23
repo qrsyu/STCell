@@ -11,7 +11,7 @@ colours = [# '#274753',
            '#297270', '#299D8F', '#8AB07C',  '#E7C66B', '#F3A361']
 
 
-warmup = 10 # time points
+warmup = 0 # time points
 
 # # Fig 4
 # corr_starts = [5, 4.5, 4, 3.5, 3, 2.5] # Sec
@@ -47,10 +47,9 @@ for idx, item in enumerate([2, 10, 50, 90, 98]):
         # ax.set_xlabel("")
     else:
         ax.set_xlabel("Time (s)", fontsize=12)
-        ax.set_xlim(-0.45, 9.35)
     plt.legend()
 
 fig.delaxes(fig.get_axes()[0])
 
 # plt.tight_layout()
-plt.savefig(f'code/fig/fig_temp_corr_{load_data_type}', dpi=500, transparent=False)
+plt.savefig(f'code/fig/fig_temp_corr_{load_data_type}', dpi=500, transparent=True)

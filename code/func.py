@@ -140,7 +140,7 @@ def plt_hs(hs, min_fr=0.1, masks=None, fig=None, ax=None, cmap='jet', aspect='au
 
     # Plot the normalized hs
     ax.imshow(norm_hs.T, aspect=aspect, cmap=cmap,  
-              extent=[0, time_points/10, 0, num_neurons]
+              extent=[0, time_points/10, num_neurons, 0]
               )
     # ax.set_xlabel('Time (s)')
     ax.set_ylabel('Neurons')

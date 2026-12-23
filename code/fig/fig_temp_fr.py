@@ -9,12 +9,12 @@ from func import plt_hs
 
 ### 2TS2WSMS_vary
 # ----------------------------------------------------------------------------
-# load_data_types = ['2TS2WSMS_vary2',  # '2TS2WSMS_vary4', 
-#                    '2TS2WSMS_vary10', #'2TS2WSMS_vary40', 
-#                    '2TS2WSMS_vary50', #'2TS2WSMS_vary60', '2TS2WSMS_vary80', 
-#                    '2TS2WSMS_vary90', #'2TS2WSMS_vary96',
-#                    '2TS2WSMS_vary98']
-# masks = None
+load_data_types = ['2TS2WSMS_vary2',  # '2TS2WSMS_vary4', 
+                   '2TS2WSMS_vary10', #'2TS2WSMS_vary40', 
+                   '2TS2WSMS_vary50', #'2TS2WSMS_vary60', '2TS2WSMS_vary80', 
+                   '2TS2WSMS_vary90', #'2TS2WSMS_vary96',
+                   '2TS2WSMS_vary98']
+masks = None
 # ----------------------------------------------------------------------------
 
 ### 2TS_vary
@@ -27,15 +27,15 @@ from func import plt_hs
 
 ### 2WSMS_vary
 # ----------------------------------------------------------------------------
-load_data_types = ['2WSMS_mask_vary0', '2WSMS_mask_vary1','2WSMS_mask_vary2', 
-                   '2WSMS_mask_vary3', '2WSMS_mask_vary4','2WSMS_mask_vary5',]
-masks = [[[0, 5], [5, 10]], [[0.5, 4.5], [5.5, 9.5]], [[1, 4], [6, 9]],
-         [[1.5, 3.5], [6.5, 8.5]], [[2, 3], [7, 8]], [[2.5, 3], [7.5, 8]],]
+# load_data_types = ['2WSMS_mask_vary0', '2WSMS_mask_vary1','2WSMS_mask_vary2', 
+#                    '2WSMS_mask_vary3', '2WSMS_mask_vary4','2WSMS_mask_vary5',]
+# masks = [[[0, 5], [5, 10]], [[0.5, 4.5], [5.5, 9.5]], [[1, 4], [6, 9]],
+#          [[1.5, 3.5], [6.5, 8.5]], [[2, 3], [7, 8]], [[2.5, 3], [7.5, 8]],]
 # ----------------------------------------------------------------------------
 
 
 
-warmup = 10
+warmup = 0
 # Reduce all values in masks by warmup, if less than 0, set to 0
 if masks is not None:
     for i in range(len(masks)):
@@ -64,9 +64,9 @@ for idx, item in enumerate(load_data_types):
         # ax.set_xlabel("")
     else:
         ax.set_xlabel("Time (s)", fontsize=12)
-        # ax.set_xticks(np.linspace(0, 10, 11))
+        # ax.set_xticklabels(np.linspace(warmup/10, (100)/10, 6))
 
 fig.delaxes(fig.get_axes()[0])
 
 # plt.tight_layout()
-plt.savefig(f'code/fig/fig_temp_fr_{load_data_types[0][:-1]}', transparent=False, dpi=500)
+plt.savefig(f'code/fig/fig_temp_fr_{load_data_types[0][:-1]}', transparent=True, dpi=500)
